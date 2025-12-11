@@ -1,0 +1,8 @@
+
+@mixin set-color($level) {
+  @if $level <= 2 {
+    background-color: $color-peligro;
+  } @else {
+    background-color: $color-exito;
+  }
+}

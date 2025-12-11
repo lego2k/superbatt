@@ -1,0 +1,106 @@
+
+/* Reset / centrado */
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Versión básica */
+.battery {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.battery__bar {
+  width: 20px;
+}
+
+/* Barras basicas solicitadas (alturas escalonadas y colores) */
+.battery__bar--1 { height: 50px;  background-color: #e40000; }
+.battery__bar--2 { height: 100px; background-color: #e40000; }
+.battery__bar--3 { height: 150px; background-color: #00c22b; }
+.battery__bar--4 { height: 200px; background-color: #00c22b; }
+.battery__bar--5 { height: 250px; background-color: #00c22b; }
+
+/* ----------------------------- */
+/* Versión overlay con imagen    */
+/* ----------------------------- */
+.battery--overlay {
+  position: relative;
+  width: 405px;
+  height: 733px;
+  background: url("../assets/img/bateria.png") center/contain no-repeat;
+}
+
+/* overlay, barras horizontales */
+.battery--overlay .battery__bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 14px;
+  border-radius: 10px;
+  opacity: 0;
+}
+
+/* Posiciones dentro del cobre aprox. */
+.battery--overlay .battery__bar--5 { top: 190px; }
+.battery--overlay .battery__bar--4 { top: 215px; }
+.battery--overlay .battery__bar--3 { top: 240px; }
+.battery--overlay .battery__bar--2 { top: 265px; }
+.battery--overlay .battery__bar--1 { top: 290px; }
+
+/* Colores */
+.battery--overlay .battery__bar--1,
+.battery--overlay .battery__bar--2 {
+  background-color: #e40000;
+}
+
+    .battery--overlay .battery__bar--3,
+.battery--overlay .battery__bar--4,
+.battery--overlay .battery__bar--5 {
+  background-color: #00c22b;
+}
+
+/* Animaciones de carga secuencial */
+@keyframes carga-barra-1 {
+  0%, 15%   { opacity: 0; }
+  20%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-2 {
+  0%, 25%   { opacity: 0; }
+  30%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-3 {
+  0%, 35%   { opacity: 0; }
+  40%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-4 {
+  0%, 45%   { opacity: 0; }
+  50%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-5 {
+  0%, 55%   { opacity: 0; }
+  60%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+/* Asignar animaciones */
+.battery--overlay .battery__bar--1 { animation: carga-barra-1 4s infinite; }
+.battery--overlay .battery__bar--2 { animation: carga-barra-2 4s infinite; }
+.battery--overlay .battery__bar--3 { animation: carga-barra-3 4s infinite; }
+.battery--overlay .battery__bar--4 { animation: carga-barra-4 4s infinite; }
+.battery--overlay .battery__bar--5 { animation: carga-barra-5 4s infinite; }

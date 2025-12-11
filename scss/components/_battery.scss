@@ -1,0 +1,100 @@
+
+
+// Versión basica (barras tipo gráfico de columnas)
+.battery {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.battery__bar {
+  width: $bar-width;
+}
+
+// Generación automática de las 5 barras con @for, función y mixin
+@for $i from 1 through 5 {
+  .battery__bar--#{$i} {
+    height: calc-height($i);
+    @include set-color($i);
+  }
+}
+
+// -----------------------------
+// Versión overlay real (imagen)
+// -----------------------------
+
+.battery--overlay {
+  // Tamaño real de la imagen bateria.png (405 x 733)
+  position: relative;
+  width: 405px;
+  height: 733px;
+  background: url("../assets/img/bateria.png") center/contain no-repeat;
+}
+
+// En overlay, las barras pasan a ser horizontales y absolutas
+.battery--overlay .battery__bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: $ancho-barra-overlay;
+  height: $altura-barra-overlay;
+  border-radius: 10px;
+  opacity: 0; // parten apagadas, la animación las prende
+}
+
+// Posiciones 
+.battery--overlay .battery__bar--5 { top: 190px; }
+.battery--overlay .battery__bar--4 { top: 215px; }
+.battery--overlay .battery__bar--3 { top: 240px; }
+.battery--overlay .battery__bar--2 { top: 265px; }
+.battery--overlay .battery__bar--1 { top: 290px; }
+
+// Colores 
+.battery--overlay .battery__bar--1,
+.battery--overlay .battery__bar--2 {
+  background-color: $color-peligro;
+}
+
+.battery--overlay .battery__bar--3,
+.battery--overlay .battery__bar--4,
+.battery--overlay .battery__bar--5 {
+  background-color: $color-exito;
+}
+
+// Animaciones 
+@keyframes carga-barra-1 {
+  0%, 15%   { opacity: 0; }
+  20%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-2 {
+  0%, 25%   { opacity: 0; }
+  30%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-3 {
+  0%, 35%   { opacity: 0; }
+  40%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-4 {
+  0%, 45%   { opacity: 0; }
+  50%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes carga-barra-5 {
+  0%, 55%   { opacity: 0; }
+  60%, 80%  { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+// Animaciones a cada barra
+.battery--overlay .battery__bar--1 { animation: carga-barra-1 4s infinite; }
+.battery--overlay .battery__bar--2 { animation: carga-barra-2 4s infinite; }
+.battery--overlay .battery__bar--3 { animation: carga-barra-3 4s infinite; }
+.battery--overlay .battery__bar--4 { animation: carga-barra-4 4s infinite; }
+.battery--overlay .battery__bar--5 { animation: carga-barra-5 4s infinite; }
